@@ -1,0 +1,137 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under the MIT license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+import LeanGravityDerivation.Stage2.MeasuredBalance
+import SchrodingerFormal.Core.Schrodinger013FullStrictCertificate
+
+namespace Rydberg.Source
+
+open LeanEinstein LeanEinstein.Stage2 Stage1Native Stage1Native.SharedAction
+open scoped LeanEinstein.Stage2 Topology
+open Filter
+noncomputable section
+
+def onsiteRate (s x load : ℝ) : ℝ := radius s x ^ 2 + population s x load
+
+local notation "wellSlope" => LeanEinstein.Stage2.slope
+
+theorem slope_below_one : wellSlope < 1 := by norm_num [LeanEinstein.Stage2.slope]
+
+/-- On the actual occupied preparation the carrier reads both the dent
+and the change in surrounding matter population. -/
+theorem onsite_rate_variation (x l : ℝ) :
+    HasDerivAt (fun s => onsiteRate s x l)
+      (-2*χref*(1-wellSlope)*x+12*l/χref) 0 := by
+  have dr : HasDerivAt (fun s : ℝ => χref-s*x) (-x) 0 := by
+    change HasDerivAt ((fun _ : ℝ => (χref:ℝ)) - fun s : ℝ => s*x) (-x) 0
+    simpa only [zero_sub, one_mul] using
+      (hasDerivAt_const (0:ℝ) (χref:ℝ)).sub ((hasDerivAt_id' (0:ℝ)).mul_const x)
+  have dy := dr.pow 2
+  have dw := (((dy.sub_const (19^2)).pow 5).const_mul 3).div_const (19^8)
+  have q := ((((hasDerivAt_id' (0:ℝ)).const_mul 12).mul_const l).div dr (by norm_num))
+  convert (dy.add (((hasDerivAt_const 0 K).sub dw).add q)) using 1
+  · ext s
+    rfl
+  · norm_num [LeanEinstein.Stage2.slope]
+    ring
+
+/-- The background matter phase is already site-dependent at first order
+for exterior sites with different source values. -/
+theorem exterior_carrier_variation (h x : ℝ) :
+    HasDerivAt (fun s => (V2.harmonicPhaseStep h (onsiteRate s x 0)).re)
+      (h^2*χref*(1-wellSlope)*x) 0 := by
+  have e := (hasDerivAt_const (0:ℝ) (1:ℝ)).sub
+    (((onsite_rate_variation x 0).const_mul (h^2)).div_const 2)
+  convert e using 1
+  · ext s
+    rfl
+  · ring
+
+theorem distinct_exterior_carrier_variations (h x y : ℝ) (hh : h ≠ 0) (hxy : x ≠ y) :
+    deriv (fun s => (V2.harmonicPhaseStep h (onsiteRate s x 0)).re) 0 ≠
+      deriv (fun s => (V2.harmonicPhaseStep h (onsiteRate s y 0)).re) 0 := by
+  rw [(exterior_carrier_variation h x).deriv, (exterior_carrier_variation h y).deriv]
+  have hp : 0 < h^2*χref*(1-wellSlope) :=
+    mul_pos (mul_pos (sq_pos_of_ne_zero hh) (by norm_num)) (sub_pos.mpr slope_below_one)
+  intro e
+  exact hxy (mul_left_cancel₀ hp.ne' e)
+
+def continuumClockDepth (n : ℕ) (a : ℝ) (i : Site) : ℝ :=
+  deriv (fun s => relativeDent (s/a) n i) 0
+
+set_option maxHeartbeats 500000 in
+/-- The negative clock shift coefficient is inherited from the exact
+point-source first variation. Here the readout is only the onsite
+coefficient in squared-frequency units. -/
+theorem exterior_rate_from_clock_depth (n : ℕ) (a : ℝ) (i : Site) (ha : 0 < a) :
+    deriv (fun s => onsiteRate (s/a) (c19SliceKernel i) 0) 0 =
+      -2*χref^2*(1-wellSlope)*continuumClockDepth n a i := by
+  have hh : HasDerivAt (fun s : ℝ => s/a) (1/a) 0 := (hasDerivAt_id' (0:ℝ)).div_const a
+  have hc₀ : HasDerivAt (fun s => relativeDent s n i) (c19SliceKernel i/χref) (0/a) := by
+    rw [zero_div]
+    exact (measuredWeakSourceResponse n).clockDerivative i
+  have hp₀ : HasDerivAt (fun s => onsiteRate s (c19SliceKernel i) 0)
+      (-2*χref*(1-wellSlope)*c19SliceKernel i+12*0/χref) (0/a) := by
+    rw [zero_div]
+    exact onsite_rate_variation (c19SliceKernel i) 0
+  have hc : HasDerivAt (fun s : ℝ => relativeDent (s/a) n i)
+      ((c19SliceKernel i/χref)*(1/a)) 0 :=
+    hc₀.comp (h₂ := fun s : ℝ => relativeDent s n i) (h := fun s : ℝ => s/a) (0:ℝ) hh
+  have hP : HasDerivAt (fun s : ℝ => onsiteRate (s/a) (c19SliceKernel i) 0)
+      ((-2*χref*(1-wellSlope)*c19SliceKernel i+12*0/χref)*(1/a)) 0 :=
+    hp₀.comp (h₂ := fun s : ℝ => onsiteRate s (c19SliceKernel i) 0)
+      (h := fun s : ℝ => s/a) (0:ℝ) hh
+  unfold continuumClockDepth
+  rw [hP.deriv, hc.deriv]
+  field_simp [ha.ne']
+  ring
+
+def sourceStrength : ℝ := χref*(1-wellSlope)/(2*Real.pi)
+
+theorem source_strength_pos : 0 < sourceStrength := by
+  exact div_pos (mul_pos (by norm_num) (sub_pos.mpr slope_below_one))
+    (mul_pos (by norm_num) Real.pi_pos)
+
+/-- At every fixed nonzero measured separation, the actual exterior
+onsite rate variation has an attractive inverse-distance limit. -/
+theorem point_onsite_rate_limit (n : ℕ) (a : ℕ → ℝ) (i : ℕ → Site)
+    (ha : ∀ j, 0 < a j) (mesh : Tendsto a atTop (𝓝 0))
+    {d : ℝ} (hd : 0 < d)
+    (sep : Tendsto (fun j => a j*latticeRadius (i j)) atTop (𝓝 d)) :
+    Tendsto (fun j => deriv (fun s => onsiteRate (s/a j) (c19SliceKernel (i j)) 0) 0)
+      atTop (𝓝 (-sourceStrength/d)) := by
+  have h := (continuum_point n a i ha mesh hd sep).const_mul (-2*χref^2*(1-wellSlope))
+  have e : -2*χref^2*(1-wellSlope) * (((12*D/χref)/(4*Real.pi*(12*D)))/d) =
+      -sourceStrength/d := by
+    unfold sourceStrength
+    field_simp [background_interior.2.1.ne',Real.pi_ne_zero,hd.ne']
+    ring
+  rw [e] at h
+  exact h.congr' (Eventually.of_forall fun j =>
+    (exterior_rate_from_clock_depth n (a j) (i j) (ha j)).symm)
+
+theorem actual_exterior_point_rate_limit (n : ℕ) (a : ℕ → ℝ) (i : ℕ → Site)
+    (ha : ∀ j, 0 < a j) (mesh : Tendsto a atTop (𝓝 0)) {d : ℝ} (hd : 0 < d)
+    (sep : Tendsto (fun j => a j*latticeRadius (i j)) atTop (𝓝 d))
+    (away : ∀ᶠ j in atTop, i j ≠ 0) :
+    Tendsto (fun j => deriv (fun s => onsiteRate (s/a j) (c19SliceKernel (i j))
+      (radialLaplacian infiniteGeometry c19SliceKernel (i j))) 0) atTop (𝓝 (-sourceStrength/d)) := by
+  apply (point_onsite_rate_limit n a i ha mesh hd sep).congr'
+  filter_upwards [away] with j hj
+  rw [c19_slice_kernel_fundamental, ite_eq_right hj]
+
+/-- This is the plane-wave provider exercised in its own scope.
+Matching the occupied, reciprocal probe to this scalar readout
+requires a separate theorem. -/
+theorem schrodinger_constant_coefficient_readout (m V k : ℝ) (hm : 0 < m)
+    (t x : ℂ) :
+    let E := V+k^2/(2*m)
+    let u := SchrodingerFormal.planeWave E k t x
+    Complex.I * ((-(Complex.I*(E:ℂ)))*u) =
+      -(1/(2*(m:ℂ))) * ((Complex.I*(k:ℂ))*((Complex.I*(k:ℂ))*u)) + (V:ℂ)*u :=
+  SchrodingerFormal.plane_wave_schrodinger_equation m V k t x hm
+
+end
+end Rydberg.Source
