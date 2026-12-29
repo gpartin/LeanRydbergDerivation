@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- Submitted Lean proof; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={Two Live Radial Binding Frequencies on a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{Two Live Radial Binding Frequencies on a Reciprocal Cubic Lattice}\\[4pt]\large A shared weak-source history and a quarter-ratio limit in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+Two radial packets are prepared on the same exact quiet point-source history of the centered reciprocal cubic-lattice update. The full two-component transverse first variation evolves both packets, and the native phase readout retains the live regulator contribution. Whole-lattice residual estimates, including the source cube and noncompact tails, bound the demodulated overlap correction on a fixed positive slow-time interval. Two admissible continuum radial reference profiles select distinct binding scales; the individual live binding-frequency limits are obtained before taking their ratio. The limiting ratio is one quarter. The result concerns constructed prepared weak-source probes, not a nonlinear self-bound solution or experimental hydrogen. This manuscript describes the submitted Lean development, whose independent LeanPool review is pending.
+\end{abstract}
+\noindent\textbf{Keywords:} Lean 4; radial packet; Coulomb comparison; binding frequency; discrete Green function; weak-source limit.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+\section{The radial reference is a comparison, not an inserted spectral law}
+The source code in \code{RadialReference.lean} defines a half-line reduced radial profile $u_{k,b}(r)=(r+br^2)e^{-kr}$ and a comparison operator
+\[
+ {\cal H}_{a,g}u=-a u''-g\,u/r,\qquad r>0 .
+\]
+A direct derivative calculation gives the exact residual
+\[
+ {\cal H}_{a,g}u_{k,b}+ak^2u_{k,b}
+ =\{2a(k-b)-g+b(4ak-g)r\}e^{-kr}.
+\]
+For $a,g>0$, the coefficients select $k_0=g/(2a)$ with $b=0$, and $k_1=g/(4a)$ with $b=-k_1$. Both profiles are square-integrable on $r>0$ and the second has a positive radial node at $-1/b$. Thus $k_0=2k_1$ and their comparison binding scales $ak_i^2$ have ratio $1/4$. The submitted \code{two\_bound\_reference\_modes} proves these statements and \code{reference\_binding\_ratio} proves the arithmetic ratio. The reference Coulomb problem is standard \cite{comparison}; the substantive lattice question is whether the actual native readout approaches these independent scales on a common history.
+ 
+\section{Shared quiet source and actual two-component response}
+The formalization constructs a family of source histories of strength $s>0$, represented by \code{PacketSource s}, and evaluates both launches against the same history on the infinite cubic lattice. For the reference modes it uses $a=12$, $g=38/(4\pi)$ and the whole-lattice sample of
+\[
+ (1+b\,s|i|)\exp(-k\,s|i|).
+\]
+Sampling strength tends to zero; the launch is not postulated to be a finite-strength bound eigenstate. A two-layer launch is prepared with the native trial carrier at squared rate
+\[
+ Q_s(k)=361-12k^2s^2,\qquad ks\leq\tfrac12.
+\]
+The second component is initially zero but it is evolved by the full transverse tangent, not suppressed in subsequent layers.
+
+The proof separates the whole-lattice kinetic and onsite residual (\code{RadialKinetic}, \code{RadialOnsite}, \code{RadialResidual}) from the exact source-cube and tail estimates. The energy theorem \code{full\_radial\_binding\_energy} in \code{RadialLivePreparation.lean} bounds the live packet energy by $Us$ on any fixed bounded slow-time window. \code{LiveFrequencyControl.lean} derives the regulator pairing on the binding scale; \code{full\_radial\_live\_overlap\_limit} then shows that the normalized demodulated comparison converges to unity. These estimates are what carry the prepared scalar radial reference into the coupled native dynamics. No ratio is supplied to the evolution or to the readout.
+
+\section{Readout gap and theorem}
+The native step is $h=1/19$. Write $\vartheta(Q)=\arccos(1-Q/722)$, and let $C_s(k,b,N)$ denote the ratio of final and initial demodulated overlaps defined in \code{fullRadialComparison}. The source's \code{fullRadialLiveFrequency} is
+\[
+ f_s(k,b,N)=
+ \frac{\vartheta(361)-\vartheta(Q_s(k))}{s^2}
+ -\frac{\arg C_s(k,b,N)}{Ns^2}.
+\]
+The second term is essential: it is the phase correction from the actual live packet, not set to zero by definition. For any $T>0$, choose a positive sequence $s_n\to0$ within the admissible source range and shared observation layers $N_n=\lfloor T/s_n^2\rfloor$. Then $T-s_n^2\le N_ns_n^2\le T$, and $N_ns_n^2\to T$.
+
+The headline theorem \code{Rydberg.Quiet.quiet\_point\_source\_live\_binding} constructs an admissible common background family, observation sequence and two reference modes with $k_1<k_0$. For the live readouts $f_0(n)=f_{s_n}(k_0,0,N_n)$ and $f_1(n)=f_{s_n}(k_1,b,N_n)$ it proves
+\[
+ f_j(n)\longrightarrow \frac{12k_j^2}{361\sqrt3},\qquad
+ \frac{f_1(n)}{f_0(n)}\longrightarrow \frac14 .
+\]
+The derivative of $\vartheta$ at 361 supplies $1/(361\sqrt3)$. The live overlap limit controls the argument term because the normalized comparison approaches 1 and the slow elapsed time approaches positive $T$. Individual limits are proved by \code{full\_radial\_live\_frequency\_limit}; the final comparison follows from $k_0=2k_1$ and the nonzero first limit.
+
+\section{Meaning and limitations}
+The result is a rigorous route from the prepared native point-source history to the first two radial binding-scaled frequency readouts. It recovers the familiar quarter ratio in that asymptotic sense. It is not a prediction of an absolute physical frequency, a proof of experimental hydrogen spectra, spontaneous emission or the full Rydberg series, or a proof of nonlinear self-binding. There is no theorem here of stationary eigenmodes at a fixed nonzero source strength. These prepared probes and the shared limit must be stated whenever the comparison is quoted. 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{RydbergBinding-illustration.png}
+\caption{Original mathematical illustration. No experimental data are shown. See the scope notes on the figure.}
+\end{figure}
+\section{Formal source and reproducibility}
+The result is described against \href{https://github.com/LeanPool/lean-pool/pull/1762}{LeanPool submission \#1762}; was open and unmerged at preprint publication. The exact submitted revision is \url{https://github.com/gpartin/lean-pool/tree/32656da3314722e1e2a89b58b7b44b33e08bad27}. See \href{https://github.com/gpartin/lean-pool/blob/32656da3314722e1e2a89b58b7b44b33e08bad27/LeanPool/C19RydbergBinding/Submission.lean}{\texttt{Submission.lean}} for the public formal statements, and the following immutable source files for the derivation:
+\begin{itemize}
+\item \href{https://github.com/gpartin/lean-pool/blob/32656da3314722e1e2a89b58b7b44b33e08bad27/LeanPool/C19RydbergBinding/RadialReference.lean}{\texttt{RadialReference.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/32656da3314722e1e2a89b58b7b44b33e08bad27/LeanPool/C19RydbergBinding/RadialLivePreparation.lean}{\texttt{RadialLivePreparation.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/32656da3314722e1e2a89b58b7b44b33e08bad27/LeanPool/C19RydbergBinding/BindingReadout.lean}{\texttt{BindingReadout.lean}}
+\end{itemize}
+Owner repository: \href{https://github.com/gpartin/LeanRydbergDerivation}{public owner source}. Owner baseline recorded in project metadata without an immutable owner revision. The immutable source of the statements in this preprint is the submission head above. The linked Submission.lean file records the submitted public theorem statements for traceability, not an independently verified package. No independent build or experimental validation is claimed by this manuscript.
+ 
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. The manuscript and formal source are intended for technical scrutiny; no claim of empirical validation is made. This preprint is not peer reviewed. The LeanPool submission remains under review at publication; subsequent changes may alter the formal source. The text and illustrations are licensed CC BY-NC-ND 4.0.
+\begin{thebibliography}{9}
+\bibitem{comparison} Paola Cappellaro, Energy Levels, section 4.3, MIT OpenCourseWare (2012). \url{https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/0a4bf410a9a79121d6c945b75495a725_MIT22_02S12_lec_ch4.pdf}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/lean-pool/blob/32656da3314722e1e2a89b58b7b44b33e08bad27/LeanPool/C19RydbergBinding/Submission.lean}{formal submission, exact revision}, 2026. Review pending at publication.
+\end{thebibliography}
+\end{document}

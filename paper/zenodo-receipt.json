@@ -1,0 +1,16 @@
+{
+  "id": 25766725,
+  "doi": "10.5281/zenodo.25766725",
+  "title": "Two Live Radial Binding Frequencies on a Reciprocal Cubic Lattice: A shared weak-source history and a quarter-ratio limit in Lean 4",
+  "repo": "LeanRydbergDerivation",
+  "files": {
+    "RydbergBinding.pdf": "0ad1882222b1315907df779520f872e4",
+    "RydbergBinding.tex": "0b20924ce2c8919a9f35f11d62b4c551",
+    "RydbergBinding-illustration.png": "e7c76a6b4cf130cfe28ac6f322c5dd12"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25766725",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25766724",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
