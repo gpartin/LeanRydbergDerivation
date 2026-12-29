@@ -16,8 +16,8 @@ def main():
     )
     axioms = re.findall(r"depends on axioms: \[([^\]]*)\]", report)
     checked = len(axioms) + report.count("does not depend on any axioms")
-    if checked != 21:
-        raise SystemExit(f"Expected 21 reports, found {checked}")
+    if checked != 24:
+        raise SystemExit(f"Expected 24 reports, found {checked}")
     allowed = {"propext", "Classical.choice", "Quot.sound"}
     for use in axioms:
         unexpected = {item.strip() for item in use.split(",")} - allowed

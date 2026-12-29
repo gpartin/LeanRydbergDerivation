@@ -20,6 +20,9 @@ import LeanRydbergDerivation
 #print axioms Rydberg.Source.source_strength_pos
 #print axioms Rydberg.Source.point_onsite_rate_limit
 #print axioms Rydberg.Source.actual_exterior_point_rate_limit
+#print axioms Rydberg.Source.exterior_regulator_rate
+#print axioms Rydberg.Source.mixing_and_matter_potential_do_not_commute
+#print axioms Rydberg.Source.occupied_source_blocks_do_not_commute
 #print axioms Rydberg.Source.schrodinger_constant_coefficient_readout
 #print axioms Rydberg.Radial.residual_coefficients
 #print axioms Rydberg.Radial.eigenmode_iff

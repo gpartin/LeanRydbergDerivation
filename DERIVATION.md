@@ -74,6 +74,14 @@ exterior control. The nonuniform sourced history still varies the
 Ψ carrier rate across sites, which must be handled in a coupled
 slow-envelope or spectral proof.
 
+The spatially constant change of internal basis is a further test.
+It combines `homogeneous_area_block` with the actual exterior onsite
+coefficients. The exterior regulator onsite rate stays fixed by the
+source balance, while the matter onsite rate changes. The resulting
+matter-only attraction does not commute with the reciprocal kinetic
+mixing, so a single constant polarization basis cannot diagonalize
+both of these leading terms.
+
 For comparison the scalar radial reference admits two square-integrable
 s-waves in one attractive potential. Its constant and linear radial
 polynomial factors independently select the two decay rates. The

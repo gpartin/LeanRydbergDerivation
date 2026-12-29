@@ -122,6 +122,40 @@ theorem actual_exterior_point_rate_limit (n : ℕ) (a : ℕ → ℝ) (i : ℕ �
   filter_upwards [away] with j hj
   rw [c19_slice_kernel_fundamental, ite_eq_right hj]
 
+/-- The balancing matter population leaves the exterior restoring
+onsite rate unchanged, even though the matter rate varies. -/
+theorem exterior_regulator_rate (s : ℝ) (i : Site) (hi : i ≠ 0) :
+    population s (c19SliceKernel i) (radialLaplacian infiniteGeometry c19SliceKernel i) +
+      w (radius s (c19SliceKernel i)^2) = K := by
+  rw [c19_slice_kernel_fundamental, ite_eq_right hi]
+  simp [population]
+
+/-- The normalized kinetic block from the reciprocal area and direct
+χ spring in `Rydberg.Native.homogeneous_area_block`. -/
+def kineticBlock (p c : ℝ) (u : ℝ × ℝ) : ℝ × ℝ :=
+  ((2/361)*c*(c*u.1-p*u.2), 2*u.2-(2/361)*p*(c*u.1-p*u.2))
+
+def matterPotential (q : ℝ) (u : ℝ × ℝ) : ℝ × ℝ := (q*u.1, 0)
+
+theorem mixing_and_matter_potential_do_not_commute (p c q : ℝ)
+    (hp : p ≠ 0) (hc : c ≠ 0) (hq : q ≠ 0) :
+    ∃ u, kineticBlock p c (matterPotential q u) ≠ matterPotential q (kineticBlock p c u) := by
+  refine ⟨(1,0), fun h => ?_⟩
+  have e := congrArg Prod.snd h
+  have en : (2/361:ℝ)*p*(c*q) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) hp) (mul_ne_zero hc hq)
+  apply en
+  simpa [kineticBlock,matterPotential] using e
+
+/-- The positive occupied reference and the attractive onsite limit
+obstruct simultaneous diagonalization by a constant change of basis. -/
+theorem occupied_source_blocks_do_not_commute (d : ℝ) (hd : 0 < d) :
+    ∃ u, kineticBlock (Real.sqrt bath) χref (matterPotential (-sourceStrength/d) u) ≠
+      matterPotential (-sourceStrength/d) (kineticBlock (Real.sqrt bath) χref u) :=
+  mixing_and_matter_potential_do_not_commute _ _ _
+    (Real.sqrt_pos.mpr background_interior.1).ne' (by norm_num)
+    (div_ne_zero (neg_ne_zero.mpr source_strength_pos.ne') hd.ne')
+
 /-- This is the plane-wave provider exercised in its own scope.
 Matching the occupied, reciprocal probe to this scalar readout
 requires a separate theorem. -/
