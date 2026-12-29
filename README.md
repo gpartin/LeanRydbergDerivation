@@ -21,3 +21,5 @@ C19Workspace use its exact-pin cache preflight and pass
 `--packages=.lake/package-overrides.json` to the verifier.
 `python experiments/refinement.py` runs the numerical controls with
 NumPy and SciPy.
+
+> [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
