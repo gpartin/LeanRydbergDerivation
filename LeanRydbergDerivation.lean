@@ -1,3 +1,29 @@
 import LeanRydbergDerivation.NativeProbe
 import LeanRydbergDerivation.SourceReadout
 import LeanRydbergDerivation.RadialReference
+
+-- Accepted live-binding production chain from LeanPool #1762.
+import LeanRydbergDerivation.BindingReadout
+import LeanRydbergDerivation.CoreRotation
+import LeanRydbergDerivation.HilbertStencil
+import LeanRydbergDerivation.LiveFrequencyControl
+import LeanRydbergDerivation.PacketStiffness
+import LeanRydbergDerivation.PacketTime
+import LeanRydbergDerivation.PathEnergy
+import LeanRydbergDerivation.QuietCoreGap
+import LeanRydbergDerivation.QuietFeedback
+import LeanRydbergDerivation.QuietSource
+import LeanRydbergDerivation.RadialCoreConsistency
+import LeanRydbergDerivation.RadialKinetic
+import LeanRydbergDerivation.RadialLaunchNorm
+import LeanRydbergDerivation.RadialLivePreparation
+import LeanRydbergDerivation.RadialOnsite
+import LeanRydbergDerivation.RadialResidual
+import LeanRydbergDerivation.RadialSummation
+import LeanRydbergDerivation.RadialTailCutoff
+import LeanRydbergDerivation.RadialTails
+import LeanRydbergDerivation.RadialTaylor
+import LeanRydbergDerivation.RadialVariableKinetic
+import LeanRydbergDerivation.RegulatorBand
+import LeanRydbergDerivation.RotatingEnergy
+import LeanRydbergDerivation.TrialSpectrum

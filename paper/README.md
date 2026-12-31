@@ -5,9 +5,9 @@
 - [Published version DOI](https://doi.org/10.5281/zenodo.25766725)
 - [Stable concept DOI](https://doi.org/10.5281/zenodo.25766724)
 - [PDF](RydbergBinding.pdf), [LaTeX source](RydbergBinding.tex), and [original illustration](RydbergBinding-illustration.png)
-- [LeanPool submission #1762](https://github.com/LeanPool/lean-pool/pull/1762) (open and unmerged at publication; not peer reviewed)
+- [LeanPool submission #1762](https://github.com/LeanPool/lean-pool/pull/1762) (open at first publication; merged December 31, 2026; not journal peer reviewed). [Exact accepted snapshot](https://github.com/LeanPool/lean-pool/tree/2724aeef9140eb6dd9a432b948802e91edb0fc1a/LeanPool/C19RydbergBinding); [current owner parity and provenance](../LEANPOOL_ACCEPTANCE.md).
 - [Exact submitted source](https://github.com/gpartin/lean-pool/tree/32656da3314722e1e2a89b58b7b44b33e08bad27)
-- [Owner source reference](https://github.com/gpartin/LeanRydbergDerivation)
+- [Historical owner baseline reference](https://github.com/gpartin/LeanRydbergDerivation) (the first edition did not supply an immutable owner baseline; it identifies the exact submitted source above).
 
 Two prepared radial probes on the same weak-source history have individual controlled binding-frequency limits and ratio one quarter. This is not a full hydrogen spectrum or a proof of nonlinear self-binding. No experimental validation is asserted.
 

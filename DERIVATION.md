@@ -1,5 +1,21 @@
 # Inverse-distance bound modes
 
+## Accepted live-binding result (December 31, 2026)
+
+The [LeanPool-accepted live binding proof](LEANPOOL_ACCEPTANCE.md) now establishes
+`Rydberg.Quiet.quiet_point_source_live_binding` on constructed exact quiet
+point-source histories, preserving both transverse components. The two radial
+preparations have controlled individual binding-scaled live phase limits along
+one common weak-source refinement and a shared observation schedule for any
+positive slow-time duration. Their ratio tends to one quarter. This closes the
+prepared-probe asymptotic gate, not a stationary fixed-strength eigenmode or
+nonlinear particle self-binding theorem. See `RadialLivePreparation.lean`,
+`LiveFrequencyControl.lean` and the immutable [paper](https://doi.org/10.5281/zenodo.25766725).
+
+The sections below record the earlier baseline controls and open gates at that
+stage. The current owner package retains their original APIs and the same action;
+its Lean 4.37.0 dependency pins are recorded in `lakefile.toml` and `lake-manifest.json`.
+
 The pass is two nonzero bound modes of one probe equation on the
 same source-generated χ history, with both binding frequencies read
 relative to the same far-field carrier. The native action and

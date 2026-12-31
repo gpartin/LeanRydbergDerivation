@@ -37,3 +37,25 @@ example (a : ℝ) (ha : 0 < a) :
     Rydberg.Radial.two_bound_reference_modes a Rydberg.Source.sourceStrength ha
       Rydberg.Source.source_strength_pos
   ⟨k₀,k₁,b,h₀,h₁,hlt⟩
+
+#print axioms Rydberg.Quiet.full_radial_binding_energy
+#print axioms Rydberg.Quiet.full_radial_live_overlap_limit
+#print axioms Rydberg.Quiet.full_radial_live_frequency_limit
+#print axioms Rydberg.Quiet.two_full_radial_live_frequencies
+#print axioms Rydberg.Quiet.quiet_point_source_live_binding
+
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  for i in [:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    if Name.isPrefixOf `LeanRydbergDerivation mod then
+      logInfo m!"AUDITED_MODULE {mod}"
+      for decl in env.header.moduleData[i]!.constNames do
+        let some info := env.find? decl | throwError "Missing declaration {decl}"
+        if info.isUnsafe then throwError "Unsafe production declaration {decl}"
+        for ax in ← Lean.collectAxioms decl do
+          unless ax == ``propext || ax == ``Classical.choice || ax == ``Quot.sound do
+            throwError "Unexpected axiom {ax} in {decl}"
+  logInfo "C19_RYDBERG_AUDIT_PASS"
