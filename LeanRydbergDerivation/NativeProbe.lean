@@ -5,6 +5,8 @@ Authors: G. D. Partin
 -/
 import LeanGravityDerivation.Stage2.MeasuredBalance
 import C19Core.Extensions.InfiniteDynamics
+import C19Core.Geometry
+import C19Core.Differential
 
 namespace Rydberg.Native
 
