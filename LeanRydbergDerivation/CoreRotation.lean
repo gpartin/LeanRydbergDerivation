@@ -4,13 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.QuietFeedback
+import LeanRydbergDerivation.QuietFeedback
 
 /-! # Carrier and regulator rotation at the source core -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

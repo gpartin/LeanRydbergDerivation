@@ -4,14 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.PathEnergy
-public import Mathlib.Analysis.InnerProductSpace.l2Space
+import LeanRydbergDerivation.PathEnergy
+import Mathlib.Analysis.InnerProductSpace.l2Space
 
 /-! # C19 differences on square-summable fields -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

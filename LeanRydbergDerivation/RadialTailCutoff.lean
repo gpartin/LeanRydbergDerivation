@@ -4,14 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.RadialTails
-public import LeanRydbergDerivation.LiveFrequencyControl
+import LeanRydbergDerivation.RadialTails
+import LeanRydbergDerivation.LiveFrequencyControl
 
 /-! # The native kinetic contribution of the omitted tail -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

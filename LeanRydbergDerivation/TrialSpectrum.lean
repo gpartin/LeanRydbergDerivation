@@ -4,16 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.PacketTime
-public import LeanRydbergDerivation.BindingReadout
-public import LeanRydbergDerivation.RadialReference
-public import C19Core.Extensions.Stencil
+import LeanRydbergDerivation.PacketTime
+import LeanRydbergDerivation.BindingReadout
+import LeanRydbergDerivation.RadialReference
+import C19Core.Extensions.Stencil
 
 /-! # Radial trial carriers and their exact overlap recurrence -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

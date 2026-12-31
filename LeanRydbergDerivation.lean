@@ -1,31 +1,29 @@
-module
-
-public import LeanRydbergDerivation.NativeProbe
-public import LeanRydbergDerivation.SourceReadout
-public import LeanRydbergDerivation.RadialReference
+import LeanRydbergDerivation.NativeProbe
+import LeanRydbergDerivation.SourceReadout
+import LeanRydbergDerivation.RadialReference
 
 -- Accepted live-binding production chain from LeanPool #1762.
-public import LeanRydbergDerivation.BindingReadout
-public import LeanRydbergDerivation.CoreRotation
-public import LeanRydbergDerivation.HilbertStencil
-public import LeanRydbergDerivation.LiveFrequencyControl
-public import LeanRydbergDerivation.PacketStiffness
-public import LeanRydbergDerivation.PacketTime
-public import LeanRydbergDerivation.PathEnergy
-public import LeanRydbergDerivation.QuietCoreGap
-public import LeanRydbergDerivation.QuietFeedback
-public import LeanRydbergDerivation.QuietSource
-public import LeanRydbergDerivation.RadialCoreConsistency
-public import LeanRydbergDerivation.RadialKinetic
-public import LeanRydbergDerivation.RadialLaunchNorm
-public import LeanRydbergDerivation.RadialLivePreparation
-public import LeanRydbergDerivation.RadialOnsite
-public import LeanRydbergDerivation.RadialResidual
-public import LeanRydbergDerivation.RadialSummation
-public import LeanRydbergDerivation.RadialTailCutoff
-public import LeanRydbergDerivation.RadialTails
-public import LeanRydbergDerivation.RadialTaylor
-public import LeanRydbergDerivation.RadialVariableKinetic
-public import LeanRydbergDerivation.RegulatorBand
-public import LeanRydbergDerivation.RotatingEnergy
-public import LeanRydbergDerivation.TrialSpectrum
+import LeanRydbergDerivation.BindingReadout
+import LeanRydbergDerivation.CoreRotation
+import LeanRydbergDerivation.HilbertStencil
+import LeanRydbergDerivation.LiveFrequencyControl
+import LeanRydbergDerivation.PacketStiffness
+import LeanRydbergDerivation.PacketTime
+import LeanRydbergDerivation.PathEnergy
+import LeanRydbergDerivation.QuietCoreGap
+import LeanRydbergDerivation.QuietFeedback
+import LeanRydbergDerivation.QuietSource
+import LeanRydbergDerivation.RadialCoreConsistency
+import LeanRydbergDerivation.RadialKinetic
+import LeanRydbergDerivation.RadialLaunchNorm
+import LeanRydbergDerivation.RadialLivePreparation
+import LeanRydbergDerivation.RadialOnsite
+import LeanRydbergDerivation.RadialResidual
+import LeanRydbergDerivation.RadialSummation
+import LeanRydbergDerivation.RadialTailCutoff
+import LeanRydbergDerivation.RadialTails
+import LeanRydbergDerivation.RadialTaylor
+import LeanRydbergDerivation.RadialVariableKinetic
+import LeanRydbergDerivation.RegulatorBand
+import LeanRydbergDerivation.RotatingEnergy
+import LeanRydbergDerivation.TrialSpectrum

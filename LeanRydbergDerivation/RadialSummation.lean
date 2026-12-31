@@ -4,16 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.RadialCoreConsistency
-public import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Data.Int.Interval
+import LeanRydbergDerivation.RadialCoreConsistency
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Int.Interval
 
 /-! # Lattice shells and radial summation bounds -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

@@ -4,15 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.RadialOnsite
-public import LeanRydbergDerivation.RadialVariableKinetic
-public import LeanRydbergDerivation.LiveFrequencyControl
+import LeanRydbergDerivation.RadialOnsite
+import LeanRydbergDerivation.RadialVariableKinetic
+import LeanRydbergDerivation.LiveFrequencyControl
 
 /-! # Whole-packet consistency of the native matter row -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

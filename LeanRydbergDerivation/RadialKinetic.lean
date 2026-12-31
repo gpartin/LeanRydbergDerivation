@@ -4,14 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.RadialCoreConsistency
-public import LeanGravityDerivation.Stage2.Stencil
+import LeanRydbergDerivation.RadialCoreConsistency
+import LeanGravityDerivation.Stage2.Stencil
 
 /-! # Radial C19 kinetic and bond product estimates -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

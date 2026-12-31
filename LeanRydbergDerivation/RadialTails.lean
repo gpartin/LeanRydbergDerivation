@@ -4,13 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.RadialSummation
+import LeanRydbergDerivation.RadialSummation
 
 /-! # Square summability and radial tail estimates -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

@@ -4,13 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
 
-public import LeanRydbergDerivation.PacketStiffness
+import LeanRydbergDerivation.PacketStiffness
 
 /-! # Centered live packet evolution and slow-time stability -/
 
-@[expose] public section
 
 namespace Rydberg.Quiet
 

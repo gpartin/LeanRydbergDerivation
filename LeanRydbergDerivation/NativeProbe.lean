@@ -3,15 +3,10 @@ Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under the MIT license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
-
-module
-
-public import LeanGravityDerivation.Stage2.MeasuredBalance
-public import C19Core.Extensions.InfiniteDynamics
-public import C19Core.Geometry
-public import C19Core.Differential
-
-@[expose] public section
+import LeanGravityDerivation.Stage2.MeasuredBalance
+import C19Core.Extensions.InfiniteDynamics
+import C19Core.Geometry
+import C19Core.Differential
 
 namespace Rydberg.Native
 
