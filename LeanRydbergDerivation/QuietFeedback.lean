@@ -4,13 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+module
 
-import LeanRydbergDerivation.QuietSource
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import LeanRydbergDerivation.QuietSource
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
 /-! # Exact transverse restoring force on the quiet history -/
 
+@[expose] public section
 
 namespace Rydberg.Quiet
 

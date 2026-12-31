@@ -3,8 +3,13 @@ Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under the MIT license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
-import LeanGravityDerivation.Stage2.MeasuredBalance
-import SchrodingerFormal.Core.Schrodinger013FullStrictCertificate
+
+module
+
+public import LeanGravityDerivation.Stage2.MeasuredBalance
+public import SchrodingerFormal.Core.Schrodinger013FullStrictCertificate
+
+@[expose] public section
 
 namespace Rydberg.Source
 

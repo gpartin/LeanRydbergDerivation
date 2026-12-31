@@ -4,13 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+module
 
-import LeanRydbergDerivation.HilbertStencil
-import LeanRydbergDerivation.QuietCoreGap
-import LeanRydbergDerivation.RotatingEnergy
+public import LeanRydbergDerivation.HilbertStencil
+public import LeanRydbergDerivation.QuietCoreGap
+public import LeanRydbergDerivation.RotatingEnergy
 
 /-! # The coupled point-source packet operator -/
 
+@[expose] public section
 
 namespace Rydberg.Quiet
 

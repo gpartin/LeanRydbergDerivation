@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+module
 
-import LeanRydbergDerivation.QuietFeedback
+public import LeanRydbergDerivation.QuietFeedback
 
 /-! # The local matter gap at the point source -/
 
+@[expose] public section
 
 namespace Rydberg.Quiet
 

@@ -4,14 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+module
 
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Tactic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Tactic
 
 /-! # Energy estimates in the native rotating frame -/
 
+@[expose] public section
 
 namespace Rydberg.RotatingEnergy
 

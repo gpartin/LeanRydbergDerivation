@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+module
 
-import LeanRydbergDerivation.TrialSpectrum
-import Mathlib.Analysis.Calculus.Deriv.Slope
+public import LeanRydbergDerivation.TrialSpectrum
+public import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-! # Radial sampling and the fixed source patch -/
 
+@[expose] public section
 
 namespace Rydberg.Quiet
 

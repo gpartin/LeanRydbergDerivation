@@ -4,14 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+module
 
-import LeanRydbergDerivation.RadialResidual
-import LeanRydbergDerivation.RadialLaunchNorm
-import LeanRydbergDerivation.RadialTailCutoff
-import Mathlib.Analysis.Real.Pi.Bounds
+public import LeanRydbergDerivation.RadialResidual
+public import LeanRydbergDerivation.RadialLaunchNorm
+public import LeanRydbergDerivation.RadialTailCutoff
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Convergence of the two live binding frequencies -/
 
+@[expose] public section
 
 namespace Rydberg.Quiet
 

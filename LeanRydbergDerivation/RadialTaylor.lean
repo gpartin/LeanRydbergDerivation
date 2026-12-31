@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+module
 
-import LeanRydbergDerivation.RadialKinetic
-import LeanRydbergDerivation.RadialTails
+public import LeanRydbergDerivation.RadialKinetic
+public import LeanRydbergDerivation.RadialTails
 
 /-! # Radial Taylor bounds for the exact C19 stencil -/
 
+@[expose] public section
 
 namespace Rydberg.Quiet
 
