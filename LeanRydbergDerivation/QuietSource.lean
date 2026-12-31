@@ -193,7 +193,7 @@ theorem quiet_restoring_at_layer (s : ℝ) (n : ℕ) (i : CubicSite) (u v : Rydb
         Fin.sum_univ_three]
     exact hd.trans populationReading
   have hc : Complex.normSq ((history s n).chi i 2) = dentRadius s i ^ 2 := by
-    simp [radiusReading, LeanDirac.c3ScaleReal, haloDirection, basis,
+    simp [radiusReading, c3ScaleReal, haloDirection, basis,
       Complex.normSq_ofReal, pow_two]
   have hcore : pointPopulation s i + 3 * (dentRadius s i ^ 2 - 361) ^ 5 / 19 ^ 8 =
       12 * s * (if i = 0 then 1 else 0) / dentRadius s i := by
