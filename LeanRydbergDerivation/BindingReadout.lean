@@ -8,7 +8,7 @@ Authors: G. D. Partin
 import LeanRydbergDerivation.NativeProbe
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import LeanRydbergDerivation.ThresholdAngle
 
 /-! # Centered carrier phase and normalized overlaps -/
 
@@ -18,9 +18,6 @@ namespace Rydberg.BindingReadout
 open Stage1Native Filter
 open scoped Topology ComplexConjugate BigOperators
 noncomputable section
-
-/-- Positive native phase angle of a centered harmonic step with stiffness q. -/
-def angle (q : ℝ) : ℝ := Real.arccos (1 - q / 722)
 
 /-- The positive phase is read from the centered update at its native
 time step. A continuous-time oscillator is not used for the readout. -/
@@ -38,26 +35,6 @@ theorem native_phase_angle (q : ℝ) (hq : q ∈ Set.Icc (0 : ℝ) 1444) :
     rw [show 1 - (1 - q / 722) ^ 2 = (1 / 19 : ℝ) ^ 2 * V2.centeredPhaseRateSq (1 / 19) q by
       unfold V2.centeredPhaseRateSq; ring]
     rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
-
-private theorem threshold_inner_derivative :
-    HasDerivAt (fun q : ℝ => 1 - q / 722) (-(1 / 722)) 361 := by
-  simpa only [id_eq] using ((hasDerivAt_id (361 : ℝ)).div_const 722).const_sub 1
-
-private theorem threshold_derivative_coefficient : (-(1 / Real.sqrt (1 - (1 - (361 : ℝ) / 722) ^ 2))) * (-(1 / 722)) =
-    1 / (361 * Real.sqrt 3) := by
-  have h : 1 - (1 - (361 : ℝ) / 722) ^ 2 = (1 / 4 : ℝ) * 3 := by norm_num
-  rw [h, Real.sqrt_mul (by norm_num)]
-  have root : Real.sqrt (1 / 4 : ℝ) = 1 / 2 := by
-    rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  rw [root]
-  ring
-
-theorem angle_derivative_at_threshold :
-    HasDerivAt angle (1 / (361 * Real.sqrt 3)) 361 := by
-  have outer := Real.hasDerivAt_arccos (x := 1 - (361 : ℝ) / 722) (by norm_num) (by norm_num)
-  have hcomp := outer.comp (361 : ℝ) threshold_inner_derivative
-  rw [threshold_derivative_coefficient] at hcomp
-  simpa only [angle, Function.comp_def] using hcomp
 
 /-- Every convergent native squared-frequency defect on the binding
 scale has a centered phase-frequency limit on the same scale. -/
