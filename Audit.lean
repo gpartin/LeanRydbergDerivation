@@ -44,6 +44,12 @@ example (a : ℝ) (ha : 0 < a) :
 #print axioms Rydberg.Quiet.two_full_radial_live_frequencies
 #print axioms Rydberg.Quiet.quiet_point_source_live_binding
 
+#print axioms Rydberg.Radial.admissible_distinct_parameters
+#print axioms Rydberg.Radial.coulomb_one_profile
+#print axioms Rydberg.Radial.coulomb_two_profile
+#print axioms Rydberg.Radial.coulomb_dimensionless_equations
+#print axioms Rydberg.Quiet.quiet_point_source_coulomb_profiles
+
 open Lean Elab Command
 
 run_cmd do

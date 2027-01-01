@@ -28,3 +28,4 @@ import LeanRydbergDerivation.RegulatorBand
 import LeanRydbergDerivation.RotatingEnergy
 import LeanRydbergDerivation.TrialSpectrum
 import LeanRydbergDerivation.ThresholdAngle
+import LeanRydbergDerivation.TauCetiCoulomb
