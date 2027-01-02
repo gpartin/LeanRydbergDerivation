@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use this formalization, please cite it.
+title: LeanRydbergDerivation
+authors: &id001
+- family-names: Partin
+  given-names: Greg D.
+  orcid: https://orcid.org/0009-0004-0327-6528
+repository-code: https://github.com/gpartin/LeanRydbergDerivation
+license: MIT
+preferred-citation:
+  type: article
+  title: 'Two Live Radial Binding Frequencies on a Reciprocal Cubic Lattice: A shared weak-source history and a quarter-ratio limit in Lean 4'
+  authors: *id001
+  year: 2026
+  doi: 10.5281/zenodo.25766725
